@@ -1,6 +1,8 @@
 #include "headers/basic.h"
 const int N = 10, M = 10;
 ChainForwardStar<int> C;
+
+
 int dis[N]; // 距离
 bool vis[N]; // 标记
 struct Node {
