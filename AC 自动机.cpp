@@ -1,7 +1,6 @@
 #include <bits/stdc++.h>
 using std::cin;
 using std::cout;
-
 const int MAXN = 2e6 + 5, MAXTRIE = 5e5 + 5;
 int n;
 char s[MAXN];
