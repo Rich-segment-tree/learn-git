@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Ask a Question
+    url: https://github.com/OWNER/learn-git/discussions/new?category=q-a
+    about: Ask a question or start a discussion
+  - name: 🔒 Security Vulnerability
+    url: https://github.com/OWNER/learn-git/security/advisories/new
+    about: Report a security vulnerability privately
