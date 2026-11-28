@@ -1,0 +1,98 @@
+# Dependabot 配置 - 自动依赖更新
+# 文档: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # npm 依赖 (package.json)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    # 最多同时打开 5 个 PR
+    open-pull-requests-limit: 5
+    # 分组策略：将同类依赖合并到一个 PR
+    groups:
+      # 开发依赖合并
+      dev-dependencies:
+        patterns:
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+          - "jest*"
+          - "ts-*"
+          - "typescript*"
+        update-types: ["minor", "patch"]
+      # 测试相关合并
+      testing:
+        patterns:
+          - "@testing-library/*"
+          - "cypress*"
+          - "playwright*"
+          - "vitest*"
+        update-types: ["minor", "patch"]
+      # 构建工具合并
+      build-tools:
+        patterns:
+          - "vite*"
+          - "webpack*"
+          - "rollup*"
+          - "esbuild*"
+        update-types: ["minor", "patch"]
+    # 忽略特定依赖的大版本更新（避免破坏性变更）
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+    # 自动合并条件
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    # 提交信息前缀
+    commit-message:
+      prefix: "chore(deps):"
+      prefix-development: "chore(deps-dev):"
+      include: "scope"
+
+  # GitHub Actions 依赖
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:30"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "ci(deps):"
+      include: "scope"
+
+  # Docker 基础镜像
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "docker(deps):"
+      include: "scope"
+
+  # pip (Python) - 如果有 Python 依赖
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "wednesday"
+  #     time: "09:00"
+  #     timezone: "Asia/Shanghai"

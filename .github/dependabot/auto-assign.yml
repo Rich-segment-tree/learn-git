@@ -1,0 +1,31 @@
+# Dependabot 自动分配审查者配置
+# 文档: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automatically-assigning-reviewers-to-dependabot-pull-requests
+
+# 自动分配审查者给 Dependabot PR
+# 根据依赖类型/目录分配对应团队
+
+# npm 依赖 - 按包名/目录分配
+# 开发依赖
+- package-ecosystem: "npm"
+  directory: "/"
+  reviewers:
+    - "team-core-maintainers"
+    - "team-devops"
+  assignees:
+    - "dependabot-assignee"
+
+# GitHub Actions - 分配 DevOps 团队
+- package-ecosystem: "github-actions"
+  directory: "/"
+  reviewers:
+    - "team-devops"
+  assignees:
+    - "dependabot-assignee"
+
+# Docker - 分配 DevOps 团队
+- package-ecosystem: "docker"
+  directory: "/"
+  reviewers:
+    - "team-devops"
+  assignees:
+    - "dependabot-assignee"

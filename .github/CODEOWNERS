@@ -1,0 +1,48 @@
+# 代码所有者配置
+# 语法：<路径模式> <GitHub用户名或团队@org/team>
+# 这些人/团队会自动成为匹配文件 PR 的审查者
+
+# 全局默认审查者（兜底）
+* @octocat
+
+# 核心模块 - 需要资深成员审核
+/src/core/ @team-core-maintainers
+/src/security/ @team-security
+
+# 前端相关
+/src/components/ @team-frontend
+/src/styles/ @team-frontend
+/*.css @team-frontend
+/*.scss @team-frontend
+
+# 后端/API
+/src/api/ @team-backend
+/src/services/ @team-backend
+/src/middleware/ @team-backend
+
+# 数据库迁移 - 极其谨慎
+/migrations/ @team-backend @team-dba
+
+# 基础设施/DevOps
+/.github/ @team-devops
+/docker/ @team-devops
+/k8s/ @team-devops
+/terraform/ @team-devops
+/docker-compose*.yml @team-devops
+
+# 配置文件 - 变更需谨慎
+/package.json @team-core-maintainers
+/tsconfig.json @team-core-maintainers
+/.eslintrc* @team-core-maintainers
+/.prettierrc* @team-core-maintainers
+/jest.config* @team-core-maintainers
+
+# 文档
+/docs/ @team-docs
+/README.md @team-docs
+/CHANGELOG.md @team-core-maintainers
+
+# 测试文件 - 对应模块的团队
+/tests/unit/** @team-core-maintainers
+/tests/integration/** @team-backend @team-frontend
+/tests/e2e/** @team-qa

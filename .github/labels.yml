@@ -1,0 +1,183 @@
+# GitHub Labels 配置
+# 可用 github-label-sync 工具同步: npx github-label-sync --access-token $TOKEN org/repo .github/labels.yml
+# 颜色建议: 语义化分类便于识别
+
+# ===== 类型 =====
+- name: "type:bug"
+  color: "d73a4a"        # 红色
+  description: "Something isn't working"
+
+- name: "type:feature"
+  color: "a2eeef"        # 青色
+  description: "New feature or request"
+
+- name: "type:enhancement"
+  color: "84b6eb"        # 蓝色
+  description: "Improvement to existing feature"
+
+- name: "type:refactor"
+  color: "fef2c0"        # 黄色
+  description: "Code refactoring without behavior change"
+
+- name: "type:docs"
+  color: "0075ca"        # 深蓝
+  description: "Documentation only changes"
+
+- name: "type:test"
+  color: "c5def5"        # 浅蓝
+  description: "Adding or updating tests"
+
+- name: "type:chore"
+  color: "f9d0c4"        # 浅橙
+  description: "Maintenance, deps, build, tooling"
+
+- name: "type:ci"
+  color: "bfd4f2"        # 淡紫
+  description: "CI/CD configuration changes"
+
+- name: "type:security"
+  color: "b60205"        # 深红
+  description: "Security related fixes"
+
+- name: "type:perf"
+  color: "ffd700"        # 金色
+  description: "Performance improvements"
+
+# ===== 优先级 =====
+- name: "priority:critical"
+  color: "b60205"        # 深红
+  description: "Blocking release / production down"
+
+- name: "priority:high"
+  color: "d93f0b"        # 橙红
+  description: "Important, should fix soon"
+
+- name: "priority:medium"
+  color: "fbca04"        # 黄色
+  description: "Normal priority"
+
+- name: "priority:low"
+  color: "0e8a16"        # 绿色
+  description: "Nice to have, no rush"
+
+# ===== 状态 =====
+- name: "status:needs-triage"
+  color: "ededed"        # 灰色
+  description: "Needs initial review"
+
+- name: "status:needs-design"
+  color: "c2e0c6"        # 浅绿
+  description: "Waiting for design decision"
+
+- name: "status:needs-review"
+  color: "ffd700"        # 金色
+  description: "Ready for code review"
+
+- name: "status:needs-changes"
+  color: "f9d0c4"        # 浅橙
+  description: "Changes requested by reviewer"
+
+- name: "status:blocked"
+  color: "d73a4a"        # 红色
+  description: "Blocked by external dependency"
+
+- name: "status:wip"
+  color: "fef2c0"        # 黄色
+  description: "Work in progress"
+
+- name: "status:ready-to-merge"
+  color: "0e8a16"        # 绿色
+  description: "Approved, ready to merge"
+
+# ===== 版本/发布 =====
+- name: "release:patch"
+  color: "0e8a16"
+  description: "Patch version release"
+
+- name: "release:minor"
+  color: "fbca04"
+  description: "Minor version release"
+
+- name: "release:major"
+  color: "d93f0b"
+  description: "Major version release"
+
+- name: "release:breaking"
+  color: "b60205"
+  description: "Contains breaking changes"
+
+# ===== 依赖 =====
+- name: "dependencies"
+  color: "0366d6"        # GitHub 蓝
+  description: "Dependency updates"
+
+- name: "dependencies:security"
+  color: "b60205"
+  description: "Security dependency updates"
+
+# ===== 领域/模块 =====
+- name: "area:frontend"
+  color: "5319e7"        # 紫色
+  description: "Frontend / UI related"
+
+- name: "area:backend"
+  color: "1d76db"        # 蓝色
+  description: "Backend / API related"
+
+- name: "area:database"
+  color: "b60205"        # 红色
+  description: "Database / migrations"
+
+- name: "area:devops"
+  color: "006b75"        # 青绿
+  description: "Infrastructure / CI/CD / Docker"
+
+- name: "area:docs"
+  color: "0075ca"
+  description: "Documentation"
+
+- name: "area:testing"
+  color: "c5def5"
+  description: "Testing infrastructure"
+
+- name: "area:security"
+  color: "b60205"
+  description: "Security related"
+
+- name: "area:performance"
+  color: "ffd700"
+  description: "Performance related"
+
+# ===== 贡献者友好 =====
+- name: "good-first-issue"
+  color: "7057ff"        # 紫色
+  description: "Good for newcomers"
+
+- name: "help-wanted"
+  color: "008672"        # 青绿
+  description: "Extra attention needed"
+
+- name: "hacktoberfest"
+  color: "ff6b6b"        # 珊瑚红
+  description: "Hacktoberfest eligible"
+
+# ===== 其他 =====
+- name: "duplicate"
+  color: "cfd3d7"        # 浅灰
+  description: "Duplicate of another issue"
+
+- name: "wontfix"
+  color: "ffffff"        # 白色
+  description: "Will not be fixed"
+
+- name: "invalid"
+  color: "e4e669"        # 浅黄
+  description: "Not a valid issue"
+
+- name: "question"
+  color: "d876e3"        # 粉紫
+  description: "Question / discussion"
+
+- name: "pinned"
+  color: "000000"        # 黑色
+  description: "Pinned / important announcement"

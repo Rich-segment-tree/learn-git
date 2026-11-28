@@ -1,0 +1,32 @@
+# GitHub Sponsors / 资助配置
+# 显示在仓库的 "Sponsor" 按钮中
+# 文档: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# GitHub Sponsors (用户名或组织名)
+github:
+  - your-github-username
+  - your-org-name
+
+# OpenCollective
+open_collective:
+  - your-collective-slug
+
+# Patreon
+patreon: your-patreon-username
+
+# Tidelift
+tidelift: npm/your-package-name
+
+# Ko-fi
+ko_fi: your-ko-fi-username
+
+# Liberapay
+liberapay: your-liberapay-username
+
+# Buy Me A Coffee
+buy_me_a_coffee: your-buymeacoffee-username
+
+# 自定义链接 (最多 4 个)
+custom:
+  - "https://example.com/donate"
+  - "https://afdian.net/@your-name"  # 爱发电

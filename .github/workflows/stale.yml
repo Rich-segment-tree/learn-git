@@ -1,0 +1,55 @@
+# Stale Bot - 自动标记并关闭长期无活动的 Issue/PR
+# 文档: https://github.com/actions/stale
+
+name: Mark Stale
+
+on:
+  schedule:
+    - cron: '0 9 * * *'  # 每天 UTC 9:00 (北京时间 17:00) 运行
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          # Issue 配置
+          stale-issue-message: |
+            这个 Issue 已经 **30 天** 没有活动了，标记为 "stale"。
+            
+            如果它仍然相关，请：
+            - 留言说明最新进展
+            - 或移除 `stale` 标签
+            
+            如果 7 天内仍无活动，将自动关闭。
+          stale-issue-label: "stale"
+          exempt-issue-labels: "pinned,security,bug,blocked,help-wanted,good-first-issue"
+          days-before-stale: 30
+          days-before-close: 7
+          
+          # PR 配置
+          stale-pr-message: |
+            这个 PR 已经 **30 天** 没有活动了，标记为 "stale"。
+            
+            请尽快：
+            - 解决 Review 意见
+            - 更新代码解决冲突
+            - 或说明阻塞原因
+            
+            如果 7 天内仍无活动，将自动关闭。
+          stale-pr-label: "stale"
+          exempt-pr-labels: "wip,blocked,dependencies,security"
+          days-before-pr-stale: 30
+          days-before-pr-close: 14
+          
+          # 通用
+          operations-per-run: 30
+          # 仅处理打开的 Issue/PR
+          only-labels: ""
+          exempt-all-milestones: true
+          exempt-all-assignees: true

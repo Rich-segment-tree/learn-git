@@ -1,0 +1,134 @@
+# 仓库设置配置 (可通过 GitHub CLI 或 API 应用)
+# 工具: https://github.com/probot/settings 或 GitHub CLI
+# 文档: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository
+
+repository:
+  name: learn-git
+  description: "Learn Git - 一个学习 Git 和 GitHub 工作流的示例仓库"
+  homepage: "https://github.com/your-org/learn-git"
+  private: false
+  has_issues: true
+  has_projects: true
+  has_wiki: false
+  has_downloads: true
+  archived: false
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: true
+  allow_auto_merge: true
+  delete_branch_on_merge: true
+  allow_update_branch: true
+  use_squash_pr_title_as_default: true
+  squash_merge_commit_title: "PR_TITLE"
+  squash_merge_commit_message: "PR_BODY"
+  merge_commit_title: "PR_TITLE"
+  merge_commit_message: "PR_BODY"
+
+# 分支保护规则
+branch_protection:
+  - name: main
+    enforcement_level: "everyone"  # everyone | admins | none
+    required_status_checks:
+      strict: true
+      contexts:
+        - "lint-and-test"
+        - "build"
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+      dismiss_stale_reviews: true
+      require_code_owner_reviews: true
+      required_review_thread_resolution: true
+    required_linear_history: true
+    allow_force_pushes: false
+    allow_deletions: false
+    required_conversation_resolution: true
+    lock_branch: false
+    allow_fork_syncing: true
+
+  - name: develop
+    enforcement_level: "everyone"
+    required_status_checks:
+      strict: true
+      contexts:
+        - "lint-and-test"
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+      dismiss_stale_reviews: true
+      require_code_owner_reviews: false
+      required_review_thread_resolution: true
+    required_linear_history: true
+    allow_force_pushes: false
+    allow_deletions: false
+
+# 标签
+labels: ".github/labels.yml"
+
+# 协作者/团队权限
+collaborators:
+  - username: "core-maintainer-1"
+    permission: "admin"
+  - username: "core-maintainer-2"
+    permission: "admin"
+  - username: "team-frontend"
+    permission: "write"
+  - username: "team-backend"
+    permission: "write"
+  - username: "team-devops"
+    permission: "write"
+  - username: "team-docs"
+    permission: "write"
+  - username: "contributors"
+    permission: "triage"
+
+# Webhooks
+hooks:
+  - url: "https://your-ci.example.com/webhook"
+    events:
+      - "push"
+      - "pull_request"
+      - "release"
+    active: true
+    content_type: "json"
+
+# 部署保护规则 (GitHub Environments)
+environments:
+  - name: production
+    protection_rules:
+      - type: "required_reviewers"
+        reviewers:
+          - type: "Team"
+            id: "team-devops"
+      - type: "wait_timer"
+        wait_timer: 5
+      - type: "deployment_branch_policy"
+        protected_branches: true
+        custom_branch_policies: false
+    deployment_branch_policy:
+      protected_branches: true
+      custom_branch_policies: false
+
+  - name: staging
+    protection_rules:
+      - type: "deployment_branch_policy"
+        protected_branches: true
+    deployment_branch_policy:
+      protected_branches: true
+
+# 秘钥/变量 (仅作文档参考，实际通过 GitHub UI 或 CLI 设置)
+# secrets:
+#   - name: NPM_TOKEN
+#     description: "npm 发布令牌"
+#   - name: DOCKERHUB_USERNAME
+#     description: "Docker Hub 用户名"
+#   - name: DOCKERHUB_TOKEN
+#     description: "Docker Hub 访问令牌"
+#   - name: CODECOV_TOKEN
+#     description: "Codecov 上传令牌"
+#   - name: SNYK_TOKEN
+#     description: "Snyk 安全扫描令牌"
+
+# variables:
+#   - name: NODE_VERSION
+#     value: "20"
+#   - name: DOCKER_REGISTRY
+#     value: "docker.io"
