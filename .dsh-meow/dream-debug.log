@@ -1,0 +1,4 @@
+[2026-12-05T08:13:11.708Z] neighbor-skip pid=10432 reason=empty sid=session-85d1b963-c3ec-44b4-9a06-edb0e7c53d30
+[2026-12-05T08:14:06.328Z] turn-stopping pid=10432 sid=85d1b963 reason=none wasDream=false
+[2026-12-05T08:14:06.825Z] neighbor-skip pid=10432 reason=short
+[2026-12-05T08:14:15.568Z] turn-stopping pid=10432 sid=85d1b963 reason=none wasDream=false
